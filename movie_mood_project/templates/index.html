@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Movie Mood Predictor</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="main-container">
+
+    <!-- TOP SECTION -->
+
+    <div class="hero-section">
+
+        <div class="hero-left">
+            <img src="https://cdn-icons-png.flaticon.com/512/4221/4221484.png"
+                 alt="">
+        </div>
+
+        <div class="hero-right">
+
+            <div class="logo">
+                🎬
+            </div>
+
+            <h1>
+                Movie Mood
+                <span>Predictor</span>
+            </h1>
+
+            <p>
+                Enter a movie description and discover its mood instantly! ✨
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- INPUT + RESULT -->
+
+    <div class="content-section">
+
+        <!-- INPUT CARD -->
+
+        <div class="card input-card">
+
+            <h2>📝 Describe Your Movie</h2>
+
+            <p>
+                Write a short description of the movie or story.
+            </p>
+
+            <textarea
+                id="description"
+                maxlength="500"
+                placeholder="Example: A haunted family trapped in an old mansion with dark secrets..."></textarea>
+
+            <button onclick="predictMood()">
+                🚀 Predict Mood
+            </button>
+
+        </div>
+
+        <!-- RESULT CARD -->
+
+        <div class="card result-card">
+
+            <h2>✨ Prediction Result</h2>
+
+            <div class="result-box">
+
+                <div class="movie-icon">
+                    🎬
+                </div>
+
+                <h3 id="result">
+                    Your movie mood will appear here
+                </h3>
+
+                <p>
+                    Click on Predict Mood to see the result!
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MOOD CARDS -->
+
+    <div class="mood-title">
+        MOOD CATEGORIES
+    </div>
+
+    <div class="mood-section">
+
+        <div class="mood-card scary">
+
+            <div class="emoji">👻</div>
+
+            <h2>Scary</h2>
+
+            <p>
+                Dark, eerie, and full of suspense
+            </p>
+
+        </div>
+
+        <div class="mood-card romantic">
+
+            <div class="emoji">💖</div>
+
+            <h2>Romantic</h2>
+
+            <p>
+                Love, relationships, and emotional stories
+            </p>
+
+        </div>
+
+        <div class="mood-card funny">
+
+            <div class="emoji">😂</div>
+
+            <h2>Funny</h2>
+
+            <p>
+                Laugh-out-loud and entertaining
+            </p>
+
+        </div>
+
+        <div class="mood-card adventure">
+
+            <div class="emoji">🗺️</div>
+
+            <h2>Adventure</h2>
+
+            <p>
+                Exciting journeys and thrilling quests
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+        🎥 Built with Flask • Machine Learning • NLP 💜
+    </div>
+
+</div>
+
+<script>
+
+async function predictMood() {
+
+    const description =
+        document.getElementById("description").value;
+
+    if(description.trim() === ""){
+
+        alert("Please enter movie description");
+
+        return;
+    }
+
+    const response = await fetch('/predict', {
+
+        method: 'POST',
+
+        headers: {
+            'Content-Type': 'application/json'
+        },
+
+        body: JSON.stringify({
+            description: description
+        })
+    });
+
+    const data = await response.json();
+
+    document.getElementById("result").innerHTML =
+        "🎭 " + data.mood;
+}
+
+</script>
+
+</body>
+</html>
